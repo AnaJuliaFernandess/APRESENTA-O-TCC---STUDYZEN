@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma de Estudos - Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <div class="hamburguer">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="col-md-7 text-center">
+                    <div id="logo">StudyZen</div>
+                </div>
+                <div class="col-md-3">
+                    <input id="searchBar" type="text" placeholder="Buscar exercícios...">
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" data-category="hardware">Hardware e Redes <span class="badge">12</span></a></li>
+                    <li><a href="#" data-category="etica">Ética e Empreendedorismo <span class="badge">8</span></a></li>
+                    <li><a href="#" data-category="logica">Lógica e Programação <span class="badge">15</span></a></li>
+                    <li><a href="#" data-category="web">Desenvolvimento Web <span class="badge">10</span></a></li>
+                    <li><a href="#" data-category="bd">Banco de Dados <span class="badge">25</span></a></li>
+                    <li><a href="#" data-category="seguranca">Sistemas e Segurança <span class="badge">20</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+    <button class="sidebar-close">&times;</button>
+    <h4>Menu</h4>
+    <ul>
+        <li><a href="#" data-section="inicio">Início</a></li>
+        <li><a href="funcPages/listExerc.html" data-section="exercicios">Exercícios</a></li>
+        <li><a href="funcPages/flashCard.html" data-section="flashcards">Flashcards</a></li>
+        <li><a href="funcPages/sim.html" data-section="simulados">Simulados</a></li>
+        
+        <li class="sidebar-divider"></li>
+        
+        <li id="login-item"><a href="#" id="login-link"><i class="fas fa-user-plus"></i> Cadastrar/Login</a></li>
+        <li id="logout-item" style="display: none;"><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        
+        <li><a href="configuracoes.html" id="config-link"><i class="fas fa-cog"></i> Configurações</a></li>
+        <li><a href="#" id="dark-mode-toggle"><i class="fas fa-moon"></i> Modo Escuro</a></li>
+    </ul>
+</div>
+    
+    
+    <main class="container mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h2>Bem-vindo, <span id="welcomeName">Estudante</span>!</h2>
+                <p class="text-muted">Continue de onde parou</p>
+            </div>
+        </div>
+        
+        <div class="row mt-4">
+            <div class="col-md-3 mb-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-book fa-3x text-primary mb-3"></i>
+                        <h5>Exercícios</h5>
+                        <p class="text-muted">Pratique com exercícios</p>
+                        <button class="btn btn-primary"><a href="funcPages/listExerc.html" data-section="exercicios">Acessar</a></button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-chart-bar fa-3x text-success mb-3"></i>
+                        <h5>Simulados</h5>
+                        <p class="text-muted">Teste seus conhecimentos</p>
+                        <button class="btn btn-success"><a href="funcPages/sim.html">Acessar</a></button>
+                    </div>
+                </div>  
+            </div>          
+            <div class="col-md-3 mb-4">
+                <div class="card text-center">
+                    <div class="card-body">
+                        <i class="fas fa-trophy fa-3x text-info mb-3"></i>
+                        <h5>Desempenho</h5>
+                        <p class="text-muted">Acompanhe seu progresso</p>
+                        <button class="btn btn-info"><a href="funcPages/desempenho.html" data-section="desempenho">Acessar</a></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+    <script src="timer.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        if (!auth.isLoggedIn()) {
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        const user = auth.getCurrentUser();
+        document.getElementById('userName').textContent = user.name;
+        document.getElementById('welcomeName').textContent = user.name;
+        
+        document.getElementById('logoutBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            auth.logout();
+        });
+    
+    });
+    </script>
+</body>
+</html>

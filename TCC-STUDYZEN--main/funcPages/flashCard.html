@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards - StudyZen</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .flashcard {
+      cursor: pointer;
+      perspective: 1000px;
+      margin-bottom: 20px;
+    }
+    .flashcard-inner {
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 150px;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .flashcard-front {
+      background-color: var(--primary-color);
+      color: white;
+    }
+    .flashcard-back {
+      background-color: var(--secondary-color);
+      color: white;
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+<body>
+    <header>
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <div class="hamburguer">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="col-md-7 text-center">
+                    <div id="logo">StudyZen</div>
+                </div>
+                <div class="col-md-3">
+                    <input id="searchBar" type="text" placeholder="Buscar exercícios...">
+                </div>
+            </div>
+            <nav>
+              <ul>
+                  <li><a href="exerc.html?categoria=hardware" data-category="hardware">Hardware e Redes <span class="badge">12</span></a></li>
+                  <li><a href="exerc.html?categoria=etica" data-category="etica">Ética e Empreendedorismo <span class="badge">8</span></a></li>
+                  <li><a href="exerc.html?categoria=logica" data-category="logica">Lógica e Programação <span class="badge">15</span></a></li>
+                  <li><a href="exerc.html?categoria=web" data-category="web">Desenvolvimento Web <span class="badge">10</span></a></li>
+                  <li><a href="exerc.html?categoria=bd" data-category="bd">Banco de Dados <span class="badge">25</span></a></li>
+                  <li><a href="exerc.html?categoria=seguranca" data-category="seguranca">Sistemas e Segurança <span class="badge">20</span></a></li>
+              </ul>
+          </nav>
+        </div>
+    </header>
+    
+<div class="sidebar-overlay"></div>
+<div class="sidebar">
+    <button class="sidebar-close">&times;</button>
+    <h4>Menu</h4>
+    <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="listExerc.html">Exercícios</a></li>
+        <li><a href="flashCard.html">Flashcards</a></li>
+        <li><a href="sim.html">Simulados</a></li>
+        
+        <li class="sidebar-divider"></li>
+        
+        <li id="login-item"><a href="#" id="login-link"><i class="fas fa-user-plus"></i> Cadastrar/Login</a></li>
+        <li id="logout-item" style="display: none;"><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        
+        <li><a href="../configuracoes.html" id="config-link"><i class="fas fa-cog"></i> Configurações</a></li>
+        <li><a href="#" id="dark-mode-toggle"><i class="fas fa-moon"></i> Modo Escuro</a></li>
+    </ul>
+</div>
+
+  <main class="container my-4">
+    <h2>Gerenciar Flashcards</h2>
+    <div class="mb-4">
+      <input id="tituloInput" type="text" placeholder="Título" class="form-control mb-2">
+      <input id="categoriaInput" type="text" placeholder="Categoria" class="form-control mb-2">
+      <textarea id="frenteInput" placeholder="Frente" class="form-control mb-2"></textarea>
+      <textarea id="versoInput" placeholder="Verso" class="form-control mb-2"></textarea>
+      <button id="addFlashcard" class="btn btn-success">Adicionar Flashcard</button>
+    </div>
+
+    <div id="flashcardsContainer" class="row"></div>
+  </main>
+
+  <footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3">
+                <div id="logo-footer">StudyZen</div>
+                <p class="mt-2">Plataforma de estudos em Tecnologia</p>
+            </div>
+            <div class="col-md-3">
+                <h5>Links Úteis</h5>
+                <a href="../auxPages/politicaPrivacidade.html">Política de Privacidade</a>
+                <a href="../auxPages/termos.html">Termos de Uso</a>
+                <a href="../auxPages/quemSomos.html">Quem Somos</a>
+            </div>
+            <div class="col-md-3">
+                <h5>Recursos</h5>
+                <a href="listExerc.html">Exercícios</a>
+                <a href="flashCard.html">Flashcards</a>
+                <a href="sim.html">Simulados</a>
+            </div>
+            <div class="col-md-3">
+                <h5>Contato</h5>
+                <a href="mailto:suporte@studyzen.com">suporte@studyzen.com</a>
+                <a href="tel:+5511999999999">(11) 99999-9999</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            Feito pelo esquadrão gafas © 2024
+        </div>
+    </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="../script.js"></script>
+  <script>
+    let flashcards = [];
+
+    async function carregarFlashcards() {
+      const response = await fetch('../flashCards.json');
+      flashcards = await response.json();
+      renderizarFlashcards();
+    }
+
+    function renderizarFlashcards() {
+      const container = document.getElementById('flashcardsContainer');
+      container.innerHTML = '';
+
+      flashcards.forEach(fc => {
+        const col = document.createElement('div');
+        col.className = 'col-md-4';
+
+        col.innerHTML = `
+          <div class="flashcard" data-id="${fc.id}">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <strong>${fc.titulo}</strong><br>${fc.frente}
+              </div>
+              <div class="flashcard-back">
+                ${fc.verso}<br><small>Categoria: ${fc.categoria}</small>
+              </div>
+            </div>
+            <button class="btn btn-warning btn-sm mt-2 editar">Editar</button>
+            <button class="btn btn-danger btn-sm mt-2 deletar">Deletar</button>
+          </div>
+        `;
+
+        container.appendChild(col);
+
+        const card = col.querySelector('.flashcard');
+        card.addEventListener('click', e => {
+          if (!e.target.classList.contains('editar') && !e.target.classList.contains('deletar')) {
+            card.classList.toggle('flipped');
+          }
+        });
+
+        col.querySelector('.editar').addEventListener('click', e => {
+          e.stopPropagation();
+          document.getElementById('tituloInput').value = fc.titulo;
+          document.getElementById('frenteInput').value = fc.frente;
+          document.getElementById('versoInput').value = fc.verso;
+          document.getElementById('categoriaInput').value = fc.categoria;
+          document.getElementById('addFlashcard').textContent = 'Atualizar Flashcard';
+          document.getElementById('addFlashcard').dataset.editId = fc.id;
+        });
+
+        col.querySelector('.deletar').addEventListener('click', e => {
+          e.stopPropagation();
+          flashcards = flashcards.filter(f => f.id !== fc.id);
+          renderizarFlashcards();
+        });
+      });
+    }
+
+    document.getElementById('addFlashcard').addEventListener('click', () => {
+      const titulo = document.getElementById('tituloInput').value.trim();
+      const frente = document.getElementById('frenteInput').value.trim();
+      const verso = document.getElementById('versoInput').value.trim();
+      const categoria = document.getElementById('categoriaInput').value.trim();
+
+      if (!titulo || !frente || !verso || !categoria) return alert('Preencha todos os campos');
+
+      const editId = document.getElementById('addFlashcard').dataset.editId;
+      if (editId) {
+        const index = flashcards.findIndex(f => f.id == editId);
+        flashcards[index] = { ...flashcards[index], titulo, frente, verso, categoria };
+        document.getElementById('addFlashcard').textContent = 'Adicionar Flashcard';
+        delete document.getElementById('addFlashcard').dataset.editId;
+      } else {
+        const novo = {
+          id: flashcards.length ? Math.max(...flashcards.map(f => f.id)) + 1 : 1,
+          titulo,
+          frente,
+          verso,
+          categoria
+        };
+        flashcards.push(novo);
+      }
+
+      document.getElementById('tituloInput').value = '';
+      document.getElementById('frenteInput').value = '';
+      document.getElementById('versoInput').value = '';
+      document.getElementById('categoriaInput').value = '';
+
+      renderizarFlashcards();
+    });
+
+    carregarFlashcards();
+  </script>
+</body>
+</html>

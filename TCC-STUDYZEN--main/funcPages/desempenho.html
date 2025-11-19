@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desempenho - StudyZen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <header>
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <div class="hamburguer">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="col-md-7 text-center">
+                    <div id="logo">StudyZen</div>
+                </div>
+                <div class="col-md-3">
+                    <input id="searchBar" type="text" placeholder="Buscar exercícios...">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-overlay"></div>
+    <div class="sidebar">
+        <button class="sidebar-close">&times;</button>
+        <h4>Menu</h4>
+        <ul>
+            <li><a href="../index.html"><i class="fas fa-home"></i> Voltar para Início</a></li>
+            <li><a href="listExerc.html"><i class="fas fa-book-open"></i> Exercícios</a></li>
+            <li><a href="sim.html"><i class="fas fa-file-alt"></i> Simulados</a></li>
+            <li><a href="flashCard.html"><i class="fas fa-layer-group"></i> Flashcards</a></li>
+            
+            <li class="sidebar-divider"></li>
+            
+            <li><a href="../configuracoes.html"><i class="fas fa-cog"></i> Configurações</a></li>
+            <li><a href="#" id="dark-mode-toggle"><i class="fas fa-moon"></i> Modo Escuro</a></li>
+        </ul>
+    </div>
+
+    <main class="container my-4">
+        <div class="row">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="fas fa-chart-line me-2"></i>Meu Desempenho</h2>
+                    <button class="btn btn-outline-primary" onclick="window.location.href='../index.html'">
+                        <i class="fas fa-arrow-left me-2"></i>Voltar ao Dashboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-star fa-2x text-warning mb-2"></i>
+                        <h3 id="totalPoints">0</h3>
+                        <p class="mb-0">Pontos Totais</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                        <h3 id="totalExercises">0</h3>
+                        <p class="mb-0">Exercícios Concluídos</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-file-alt fa-2x text-info mb-2"></i>
+                        <h3 id="totalSimulados">0</h3>
+                        <p class="mb-0">Simulados Realizados</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card stat-card">
+                    <div class="card-body text-center">
+                        <i class="fas fa-clock fa-2x text-primary mb-2"></i>
+                        <h3 id="totalStudyTime">0h</h3>
+                        <p class="mb-0">Tempo de Estudo</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-book-open me-2"></i>Desempenho em Exercícios</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center mb-3">
+                            <div class="col-md-4">
+                                <div class="performance-item">
+                                    <h4 id="exerciciosCorretos">0</h4>
+                                    <small>Acertos</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="performance-item">
+                                    <h4 id="exerciciosErrados">0</h4>
+                                    <small>Erros</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="performance-item">
+                                    <h4 id="taxaAcertoExercicios">0%</h4>
+                                    <small>Taxa de Acerto</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-success" id="progressAcertos" style="width: 0%"></div>
+                            <div class="progress-bar bg-danger" id="progressErros" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-file-alt me-2"></i>Desempenho em Simulados</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center mb-3">
+                            <div class="col-md-4">
+                                <div class="performance-item">
+                                    <h4 id="simuladosAprovados">0</h4>
+                                    <small>Aprovados</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="performance-item">
+                                    <h4 id="simuladosReprovados">0</h4>
+                                    <small>Reprovados</small>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="performance-item">
+                                    <h4 id="mediaSimulados">0%</h4>
+                                    <small>Média</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress" style="height: 20px;">
+                            <div class="progress-bar bg-success" id="progressAprovados" style="width: 0%"></div>
+                            <div class="progress-bar bg-danger" id="progressReprovados" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Progresso por Matéria</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="materiasProgress">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-trophy me-2"></i>Conquistas</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="achievementsList">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-history me-2"></i>Histórico Recente</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="historicoAtividades">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div id="logo-footer">StudyZen</div>
+                    <p class="mt-2">Plataforma de estudos em Tecnologia</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Links Úteis</h5>
+                    <a href="../auxPages/politicaPrivacidade.html">Política de Privacidade</a>
+                    <a href="../auxPages/termos.html">Termos de Uso</a>
+                    <a href="../auxPages/quemSomos.html">Quem Somos</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Recursos</h5>
+                    <a href="listExerc.html">Exercícios</a>
+                    <a href="flashCard.html">Flashcards</a>
+                    <a href="sim.html">Simulados</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contato</h5>
+                    <a href="mailto:suporte@studyzen.com">suporte@studyzen.com</a>
+                    <a href="tel:+5511999999999">(11) 99999-9999</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                Feito pelo esquadrão gafas © 2024
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadPerformanceData();
+        });
+
+        function loadPerformanceData() {
+            const user = auth.getCurrentUser();
+            
+            if (user) {
+                const performanceData = JSON.parse(localStorage.getItem(`performance_${user.id}`)) || {
+                    exercicios: { acertos: 0, erros: 0, total: 0 },
+                    simulados: { aprovados: 0, reprovados: 0, total: 0, notas: [] },
+                    materias: {
+                        hardware: { acertos: 0, total: 0 },
+                        logica: { acertos: 0, total: 0 },
+                        bd: { acertos: 0, total: 0 },
+                        web: { acertos: 0, total: 0 },
+                        seguranca: { acertos: 0, total: 0 },
+                        etica: { acertos: 0, total: 0 }
+                    },
+                    historico: []
+                };
+
+                updateMainStats(user, performanceData);
+                updateExercisesPerformance(performanceData);
+                updateSimuladosPerformance(performanceData);
+                updateMateriasProgress(performanceData);
+                updateAchievements(user, performanceData);
+                updateHistorico(performanceData);
+            } else {
+                document.getElementById('materiasProgress').innerHTML = 
+                    '<p class="text-muted text-center py-4">Faça login para ver seu desempenho</p>';
+            }
+        }
+
+        function updateMainStats(user, performanceData) {
+            document.getElementById('totalPoints').textContent = user.progress.pontos || 0;
+            document.getElementById('totalExercises').textContent = user.progress.exerciciosCompletos || 0;
+            document.getElementById('totalSimulados').textContent = user.progress.simuladosRealizados || 0;
+            document.getElementById('totalStudyTime').textContent = `${Math.floor((user.progress.tempoEstudo || 0) / 60)}h`;
+        }
+
+        function updateExercisesPerformance(performanceData) {
+            const exercicios = performanceData.exercicios;
+            const totalExercicios = exercicios.acertos + exercicios.erros;
+            const taxaAcerto = totalExercicios > 0 ? Math.round((exercicios.acertos / totalExercicios) * 100) : 0;
+
+            document.getElementById('exerciciosCorretos').textContent = exercicios.acertos;
+            document.getElementById('exerciciosErrados').textContent = exercicios.erros;
+            document.getElementById('taxaAcertoExercicios').textContent = `${taxaAcerto}%`;
+
+            const progressAcertos = document.getElementById('progressAcertos');
+            const progressErros = document.getElementById('progressErros');
+            
+            if (totalExercicios > 0) {
+                const percentAcertos = (exercicios.acertos / totalExercicios) * 100;
+                const percentErros = (exercicios.erros / totalExercicios) * 100;
+                
+                progressAcertos.style.width = `${percentAcertos}%`;
+                progressErros.style.width = `${percentErros}%`;
+            }
+        }
+
+        function updateSimuladosPerformance(performanceData) {
+            const simulados = performanceData.simulados;
+            const totalSimulados = simulados.aprovados + simulados.reprovados;
+            const media = simulados.notas.length > 0 ? 
+                Math.round(simulados.notas.reduce((a, b) => a + b, 0) / simulados.notas.length) : 0;
+
+            document.getElementById('simuladosAprovados').textContent = simulados.aprovados;
+            document.getElementById('simuladosReprovados').textContent = simulados.reprovados;
+            document.getElementById('mediaSimulados').textContent = `${media}%`;
+
+            const progressAprovados = document.getElementById('progressAprovados');
+            const progressReprovados = document.getElementById('progressReprovados');
+            
+            if (totalSimulados > 0) {
+                const percentAprovados = (simulados.aprovados / totalSimulados) * 100;
+                const percentReprovados = (simulados.reprovados / totalSimulados) * 100;
+                
+                progressAprovados.style.width = `${percentAprovados}%`;
+                progressReprovados.style.width = `${percentReprovados}%`;
+            }
+        }
+
+        function updateMateriasProgress(performanceData) {
+            const materias = performanceData.materias;
+            let html = '';
+            
+            for (const [materia, dados] of Object.entries(materias)) {
+                const percent = dados.total > 0 ? Math.round((dados.acertos / dados.total) * 100) : 0;
+                const materiaNome = getMateriaNome(materia);
+                
+                html += `
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span>${materiaNome}</span>
+                            <span>${percent}%</span>
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar ${getProgressColor(percent)}" style="width: ${percent}%"></div>
+                        </div>
+                        <small class="text-muted">${dados.acertos}/${dados.total} acertos</small>
+                    </div>
+                `;
+            }
+            
+            document.getElementById('materiasProgress').innerHTML = html || 
+                '<p class="text-muted">Nenhum dado de matéria disponível</p>';
+        }
+
+        function updateAchievements(user, performanceData) {
+            const achievements = [];
+            const pontos = user.progress.pontos || 0;
+            const exerciciosCompletos = user.progress.exerciciosCompletos || 0;
+            const simuladosRealizados = user.progress.simuladosRealizados || 0;
+
+            if (pontos >= 100) achievements.push(' 100 Pontos!');
+            if (pontos >= 500) achievements.push(' 500 Pontos!');
+            if (exerciciosCompletos >= 10) achievements.push(' 10 Exercícios!');
+            if (exerciciosCompletos >= 50) achievements.push(' 50 Exercícios!');
+            if (simuladosRealizados >= 5) achievements.push(' 5 Simulados!');
+            if (performanceData.exercicios.acertos >= 20) achievements.push(' 20 Acertos!');
+
+            let html = '';
+            if (achievements.length > 0) {
+                achievements.forEach(achievement => {
+                    html += `<div class="achievement-item mb-2"><i class="fas fa-trophy text-warning me-2"></i>${achievement}</div>`;
+                });
+            } else {
+                html = '<p class="text-muted">Complete atividades para desbloquear conquistas!</p>';
+            }
+            
+            document.getElementById('achievementsList').innerHTML = html;
+        }
+
+        function updateHistorico(performanceData) {
+            const historico = performanceData.historico.slice(-5).reverse(); 
+            let html = '';
+            
+            if (historico.length > 0) {
+                historico.forEach(item => {
+                    html += `
+                        <div class="historico-item d-flex justify-content-between align-items-center py-2 border-bottom">
+                            <div>
+                                <strong>${item.tipo === 'exercicio' ? ' Exercício' : ' Simulado'}</strong>
+                                <small class="text-muted ms-2">${item.materia}</small>
+                            </div>
+                            <div>
+                                <span class="badge ${item.resultado === 'aprovado' || item.resultado === 'acerto' ? 'bg-success' : 'bg-danger'}">
+                                    ${item.resultado === 'aprovado' || item.resultado === 'acerto' ? '✓' : '✗'}
+                                </span>
+                                <small class="text-muted ms-2">${new Date(item.data).toLocaleDateString()}</small>
+                            </div>
+                        </div>
+                    `;
+                });
+            } else {
+                html = '<p class="text-muted text-center py-3">Nenhuma atividade registrada</p>';
+            }
+            
+            document.getElementById('historicoAtividades').innerHTML = html;
+        }
+
+        function getMateriaNome(codigo) {
+            const materias = {
+                'hardware': 'Hardware e Redes',
+                'logica': 'Lógica e Programação',
+                'bd': 'Banco de Dados',
+                'web': 'Desenvolvimento Web',
+                'seguranca': 'Sistemas e Segurança',
+                'etica': 'Ética e Empreendedorismo'
+            };
+            return materias[codigo] || codigo;
+        }
+
+        function getProgressColor(percent) {
+            if (percent >= 80) return 'bg-success';
+            if (percent >= 60) return 'bg-warning';
+            return 'bg-danger';
+        }
+    </script>
+</body>
+</html>

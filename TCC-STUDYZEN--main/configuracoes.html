@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - StudyZen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-md-2">
+                    <div class="hamburguer">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+                <div class="col-md-7 text-center">
+                    <div id="logo">StudyZen</div>
+                </div>
+                <div class="col-md-3">
+                    <input id="searchBar" type="text" placeholder="Buscar exercícios...">
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" data-category="hardware">Hardware e Redes <span class="badge">12</span></a></li>
+                    <li><a href="#" data-category="etica">Ética e Empreendedorismo <span class="badge">8</span></a></li>
+                    <li><a href="#" data-category="logica">Lógica e Programação <span class="badge">15</span></a></li>
+                    <li><a href="#" data-category="web">Desenvolvimento Web <span class="badge">10</span></a></li>
+                    <li><a href="#" data-category="bd">Banco de Dados <span class="badge">25</span></a></li>
+                    <li><a href="#" data-category="seguranca">Sistemas e Segurança <span class="badge">20</span></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="sidebar-overlay"></div>
+    <div class="sidebar">
+        <button class="sidebar-close">&times;</button>
+        <h4>Menu</h4>
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="funcPages/listExerc.html">Exercícios</a></li>
+            <li><a href="funcPages/flashCard.html">Flashcards</a></li>
+            <li><a href="funcPages/sim.html">Simulados</a></li>
+            
+            <li class="sidebar-divider"></li>
+            
+            <li id="login-item"><a href="#" id="login-link"><i class="fas fa-user-plus"></i> Cadastrar/Login</a></li>
+            <li id="logout-item" style="display: none;"><a href="#" id="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            
+            <li><a href="configuracoes.html" id="config-link"><i class="fas fa-cog"></i> Configurações</a></li>
+            <li><a href="#" id="dark-mode-toggle"><i class="fas fa-moon"></i> Modo Escuro</a></li>
+        </ul>
+    </div>
+
+    <main class="container my-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4"><i class="fas fa-cog me-2"></i>Configurações</h2>
+                        
+                        <div class="config-section mb-4">
+                            <h4 class="mb-3"><i class="fas fa-palette me-2"></i>Aparência</h4>
+                            
+                            <div class="config-item">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="darkModeSwitch">
+                                    <label class="form-check-label" for="darkModeSwitch">
+                                        Modo Escuro
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="config-item">
+                                <label for="fontSize" class="form-label">Tamanho da Fonte</label>
+                                <select class="form-select" id="fontSize">
+                                    <option value="small">Pequeno</option>
+                                    <option value="medium" selected>Médio</option>
+                                    <option value="large">Grande</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="config-section mb-4">
+                            <h4 class="mb-3"><i class="fas fa-bell me-2"></i>Notificações</h4>
+                            
+                            <div class="config-item">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                    <label class="form-check-label" for="emailNotifications">
+                                        Notificações por E-mail
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="config-item">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="studyReminders" checked>
+                                    <label class="form-check-label" for="studyReminders">
+                                        Lembretes de Estudo
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="config-item">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="progressUpdates">
+                                    <label class="form-check-label" for="progressUpdates">
+                                        Atualizações de Progresso
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="config-section mb-4">
+                            <h4 class="mb-3"><i class="fas fa-graduation-cap me-2"></i>Preferências de Estudo</h4>
+                            
+                            <div class="config-item">
+                                <label for="defaultTimer" class="form-label">Timer Padrão (minutos)</label>
+                                <input type="number" class="form-control diff" id="defaultTimer" value="25" min="5" max="120">
+                            </div>
+                            
+                            <div class="config-item">
+                                <label for="questionsPerPage" class="form-label">Questões por Página</label>
+                                <select class="form-select" id="questionsPerPage">
+                                    <option value="5">5 questões</option>
+                                    <option value="10" selected>10 questões</option>
+                                    <option value="15">15 questões</option>
+                                    <option value="20">20 questões</option>
+                                </select>
+                            </div>
+                            
+                            <div class="config-item">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="autoAdvance" checked>
+                                    <label class="form-check-label" for="autoAdvance">
+                                        Avançar Automaticamente
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="config-section mb-4">
+                            <h4 class="mb-3"><i class="fas fa-shield-alt me-2"></i>Privacidade</h4>
+                            
+                            <div class="config-item">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="showProgress" checked>
+                                    <label class="form-check-label" for="showProgress">
+                                        Mostrar Meu Progresso Publicamente
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="config-item">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="dataCollection">
+                                    <label class="form-check-label" for="dataCollection">
+                                        Permitir Coleta de Dados Anônimos
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botões de Ação -->
+                        <div class="config-actions mt-5">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <button class="btn btn-secondary w-100" id="resetSettings">
+                                        <i class="fas fa-undo me-2"></i>Redefinir
+                                    </button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button class="btn btn-primary w-100" id="saveSettings">
+                                        <i class="fas fa-save me-2"></i>Salvar Configurações
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div id="logo-footer">StudyZen</div>
+                    <p class="mt-2">Plataforma de estudos em Tecnologia</p>
+                </div>
+                <div class="col-md-3">
+                    <h5>Links Úteis</h5>
+                    <a href="auxPages/politicaPrivacidade.html">Política de Privacidade</a>
+                    <a href="auxPages/termos.html">Termos de Uso</a>
+                    <a href="auxPages/quemSomos.html">Quem Somos</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Recursos</h5>
+                    <a href="funcPages/listExerc.html">Exercícios</a>
+                    <a href="funcPages/flashCard.html">Flashcards</a>
+                    <a href="funcPages/sim.html">Simulados</a>
+                </div>
+                <div class="col-md-3">
+                    <h5>Contato</h5>
+                    <a href="mailto:suporte@studyzen.com">suporte@studyzen.com</a>
+                    <a href="tel:+5511999999999">(11) 99999-9999</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                Feito pelo esquadrão gafas © 2024
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            carregarConfiguracoes();
+
+            const darkModeSwitch = document.getElementById('darkModeSwitch');
+            darkModeSwitch.addEventListener('change', function() {
+                localStorage.setItem('modoEscuro', this.checked);
+                location.reload();
+            });
+
+            document.getElementById('saveSettings').addEventListener('click', function() {
+                salvarConfiguracoes();
+                alert('Configurações salvas com sucesso!');
+            });
+
+            document.getElementById('resetSettings').addEventListener('click', function() {
+                if (confirm('Tem certeza que deseja redefinir todas as configurações?')) {
+                    redefinirConfiguracoes();
+                    alert('Configurações redefinidas!');
+                    location.reload();
+                }
+            });
+
+            document.querySelectorAll('select, input[type="number"]').forEach(element => {
+                element.addEventListener('change', function() {
+                    salvarConfiguracoes();
+                });
+            });
+
+            function carregarConfiguracoes() {
+                const configs = JSON.parse(localStorage.getItem('studyzenConfigs')) || {};
+                
+                const modoEscuro = localStorage.getItem('modoEscuro') === 'true';
+                document.getElementById('darkModeSwitch').checked = modoEscuro;
+                
+                if (configs.fontSize) {
+                    document.getElementById('fontSize').value = configs.fontSize;
+                }
+                if (configs.emailNotifications !== undefined) {
+                    document.getElementById('emailNotifications').checked = configs.emailNotifications;
+                }
+                if (configs.studyReminders !== undefined) {
+                    document.getElementById('studyReminders').checked = configs.studyReminders;
+                }
+                if (configs.progressUpdates !== undefined) {
+                    document.getElementById('progressUpdates').checked = configs.progressUpdates;
+                }
+                if (configs.defaultTimer) {
+                    document.getElementById('defaultTimer').value = configs.defaultTimer;
+                }
+                if (configs.questionsPerPage) {
+                    document.getElementById('questionsPerPage').value = configs.questionsPerPage;
+                }
+                if (configs.autoAdvance !== undefined) {
+                    document.getElementById('autoAdvance').checked = configs.autoAdvance;
+                }
+                if (configs.showProgress !== undefined) {
+                    document.getElementById('showProgress').checked = configs.showProgress;
+                }
+                if (configs.dataCollection !== undefined) {
+                    document.getElementById('dataCollection').checked = configs.dataCollection;
+                }
+            }
+
+            function salvarConfiguracoes() {
+                const configs = {
+                    fontSize: document.getElementById('fontSize').value,
+                    emailNotifications: document.getElementById('emailNotifications').checked,
+                    studyReminders: document.getElementById('studyReminders').checked,
+                    progressUpdates: document.getElementById('progressUpdates').checked,
+                    defaultTimer: document.getElementById('defaultTimer').value,
+                    questionsPerPage: document.getElementById('questionsPerPage').value,
+                    autoAdvance: document.getElementById('autoAdvance').checked,
+                    showProgress: document.getElementById('showProgress').checked,
+                    dataCollection: document.getElementById('dataCollection').checked
+                };
+                
+                localStorage.setItem('studyzenConfigs', JSON.stringify(configs));
+            }
+
+            function redefinirConfiguracoes() {
+                localStorage.removeItem('studyzenConfigs');
+                localStorage.setItem('modoEscuro', 'false');
+            }
+        });
+    </script>
+</body>
+</html>

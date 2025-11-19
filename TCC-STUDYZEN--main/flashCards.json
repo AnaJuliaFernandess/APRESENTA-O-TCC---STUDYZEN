@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "titulo": "Algoritmo",
+    "frente": "O que é um algoritmo?",
+    "verso": "Sequência lógica e finita de passos para resolver um problema.",
+    "categoria": "Lógica e Programação"
+  },
+  {
+    "id": 2,
+    "titulo": "HTML",
+    "frente": "O que significa HTML?",
+    "verso": "HyperText Markup Language — estrutura as páginas web.",
+    "categoria": "Desenvolvimento Web"
+  },
+  {
+    "id": 3,
+    "titulo": "CSS",
+    "frente": "Para que serve o CSS?",
+    "verso": "Define o estilo visual de páginas HTML.",
+    "categoria": "Desenvolvimento Web"
+  },
+  {
+    "id": 4,
+    "titulo": "SQL",
+    "frente": "O que é SQL?",
+    "verso": "Linguagem usada para manipular e consultar dados em bancos relacionais.",
+    "categoria": "Banco de Dados"
+  },
+  {
+    "id": 5,
+    "titulo": "CPU",
+    "frente": "Qual a função da CPU?",
+    "verso": "Executar instruções e processar dados.",
+    "categoria": "Hardware"
+  },
+  {
+    "id": 6,
+    "titulo": "Firewall",
+    "frente": "O que é firewall?",
+    "verso": "Sistema que protege a rede contra acessos não autorizados.",
+    "categoria": "Segurança"
+  },
+  {
+    "id": 7,
+    "titulo": "Git",
+    "frente": "O que é o Git?",
+    "verso": "Sistema de controle de versão distribuído para rastrear mudanças no código.",
+    "categoria": "Desenvolvimento"
+  },
+  {
+    "id": 8,
+    "titulo": "API",
+    "frente": "O que é uma API?",
+    "verso": "Interface que permite que aplicações se comuniquem entre si.",
+    "categoria": "Desenvolvimento"
+  },
+  {
+    "id": 9,
+    "titulo": "TCP/IP",
+    "frente": "O que é o protocolo TCP/IP?",
+    "verso": "Conjunto de regras para comunicação entre dispositivos em rede.",
+    "categoria": "Redes"
+  },
+  {
+    "id": 10,
+    "titulo": "LGPD",
+    "frente": "O que é a LGPD?",
+    "verso": "Lei Geral de Proteção de Dados, que regula o tratamento de dados pessoais no Brasil.",
+    "categoria": "Ética"
+  },
+  {
+    "id": 11,
+    "titulo": "Variável",
+    "frente": "O que é uma variável em programação?",
+    "verso": "Espaço na memória que armazena dados que podem ser alterados durante a execução.",
+    "categoria": "Lógica e Programação"
+  },
+  {
+    "id": 12,
+    "titulo": "Framework",
+    "frente": "O que é um framework?",
+    "verso": "Conjunto de ferramentas e padrões para agilizar o desenvolvimento de software.",
+    "categoria": "Desenvolvimento Web"
+  },
+  {
+    "id": 13,
+    "titulo": "Backup",
+    "frente": "O que é backup?",
+    "verso": "Cópia de segurança dos dados para evitar perdas.",
+    "categoria": "Segurança"
+  },
+  {
+    "id": 14,
+    "titulo": "Phishing",
+    "frente": "O que é phishing?",
+    "verso": "Ataque que tenta enganar o usuário para roubar dados pessoais.",
+    "categoria": "Segurança"
+  },
+  {
+    "id": 15,
+    "titulo": "Sistema Operacional",
+    "frente": "O que é um sistema operacional?",
+    "verso": "Programa que gerencia o hardware e o software do computador.",
+    "categoria": "Sistemas"
+  }
+]
